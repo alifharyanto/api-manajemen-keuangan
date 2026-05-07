@@ -1,0 +1,274 @@
+PROJECT DOCUMENTATION:
+
+PROJECT: PINTAR MENABUNG API
+FRAMEWORK: LARAVEL + SANCTUM
+BASE URL: http://127.0.0.1:8000/api --> PORT NYA BISA 8080 ATAU 8000
+RUNNING XAMPP :My Sql & Apache, Folder Proyek taruh di xampp/htdocs
+
+
+
+AUTHORIZATION API MANAGEMENT
+
+========================================
+1. REGISTER USER
+
+METHOD [POST]
+
+URL:
+http://127.0.0.1:8000/api/auth/register
+
+HEADERS:
+Accept: application/json
+Content-Type: application/json
+
+BODY JSON:
+{
+  "full_name": "Alif Haryanto",
+  "email": "alif@gmail.com",
+  "password": "12345678"
+}
+
+SUCCESS RESPONSE:
+{
+  "status": "success",
+  "message": "Registration successful",
+  "data": {
+    "id": 1,
+    "name": "Alif Haryanto",
+    "email": "alif@gmail.com",
+    "token": "TOKEN_KAMU"
+  }
+}
+========================================
+
+========================================
+2. LOGIN USER
+
+METHOD [POST]
+
+URL:
+http://127.0.0.1:8000/api/auth/login
+
+HEADERS:
+Accept: application/json
+Content-Type: application/json
+
+BODY JSON:
+{
+  "email": "alif@gmail.com",
+  "password": "12345678"
+}
+
+SUCCESS RESPONSE:
+{
+  "status": "success",
+  "message": "Login berhasil",
+  "data": {
+    "token": "TOKEN_KAMU",
+    "user": {
+      "id": 1,
+      "name": "Alif Haryanto",
+      "email": "alif@gmail.com"
+    }
+  }
+}
+========================================
+
+========================================
+3. LOGOUT USER
+
+METHOD [POST]
+
+URL:
+http://127.0.0.1:8000/api/auth/logout
+
+HEADERS:
+Authorization: Bearer TOKEN_KAMU
+Accept: application/json
+
+BODY:
+KOSONG
+
+SUCCESS RESPONSE:
+{
+  "status": "success",
+  "message": "Logout berhasil"
+}
+========================================
+
+========================================
+4. GET USER LOGIN
+
+METHOD [GET]
+
+URL:
+http://127.0.0.1:8000/api/user
+
+HEADERS:
+Authorization: Bearer TOKEN_KAMU
+Accept: application/json
+
+SUCCESS RESPONSE:
+{
+  "id": 1,
+  "name": "Alif Haryanto",
+  "email": "alif@gmail.com"
+}
+========================================
+
+API MANAGEMENT SYSTEM CRUD =
+
+========================================
+5. CREATE SAVINGS
+
+METHOD [POST]
+
+URL:
+http://127.0.0.1:8000/api/savings
+
+HEADERS:
+Authorization: Bearer TOKEN_KAMU
+Accept: application/json
+Content-Type: application/json
+
+BODY JSON:
+{
+  "title": "Beli Laptop Gaming",
+  "target_amount": 15000000,
+  "deadline": "2026-12-31"
+}
+
+SUCCESS RESPONSE:
+{
+  "status": "success",
+  "message": "Tabungan berhasil dibuat",
+  "data": {
+    "id": 1,
+    "user_id": 1,
+    "title": "Beli Laptop Gaming",
+    "target_amount": 15000000,
+    "current_amount": 0,
+    "deadline": "2026-12-31"
+  }
+}
+========================================
+
+========================================
+6. GET ALL SAVINGS
+
+METHOD [GET]
+
+URL:
+http://127.0.0.1:8000/api/savings
+
+HEADERS:
+Authorization: Bearer TOKEN_KAMU
+Accept: application/json
+
+SUCCESS RESPONSE:
+[
+  {
+    "id": 1,
+    "user_id": 1,
+    "title": "Beli Laptop Gaming",
+    "target_amount": 15000000,
+    "current_amount": 0,
+    "deadline": "2026-12-31"
+  }
+]
+========================================
+
+========================================
+7. UPDATE SAVINGS
+
+METHOD [PUT]
+
+URL:
+http://127.0.0.1:8000/api/savings/1
+
+KETERANGAN:
+Angka 1 = ID TABUNGAN
+
+HEADERS:
+Authorization: Bearer TOKEN_KAMU
+Accept: application/json
+Content-Type: application/json
+
+BODY JSON:
+{
+  "title": "Beli ASUS ROG",
+  "target_amount": 20000000,
+  "current_amount": 5000000,
+  "deadline": "2027-01-01"
+}
+
+SUCCESS RESPONSE:
+{
+  "status": "success",
+  "message": "Tabungan berhasil diupdate"
+}
+========================================
+
+========================================
+8. DELETE SAVINGS
+
+METHOD [DELETE]
+
+URL:
+http://127.0.0.1:8000/api/savings/1
+
+KETERANGAN:
+Angka 1 = ID TABUNGAN
+
+HEADERS:
+Authorization: Bearer TOKEN_KAMU
+Accept: application/json
+
+SUCCESS RESPONSE:
+{
+  "status": "success",
+  "message": "Tabungan berhasil dihapus"
+}
+========================================
+
+========================================
+HEADER AUTHORIZATION
+
+
+FORMAT:
+
+Authorization: Bearer TOKEN_KAMU
+
+CONTOH:
+
+Authorization: Bearer 5|abcxyz123456
+========================================
+
+
+========================================
+STATUS CODE
+
+200 = SUCCESS
+201 = CREATED
+401 = UNAUTHENTICATED
+404 = NOT FOUND
+422 = VALIDATION ERROR
+
+CONTOH ERROR 422:
+
+{
+  "message": "The title field is required.",
+  "errors": {
+    "title": [
+      "The title field is required."
+    ]
+  }
+}
+========================================
+
+FLOW SISTEM:
+1. REGISTER
+2. LOGIN
+3. DAPAT TOKEN
+4. TOKEN DIGUNAKAN UNTUK AKSES API
+5. CRUD TABUNGAN
